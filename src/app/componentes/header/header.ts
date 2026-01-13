@@ -44,4 +44,8 @@ export class Header {
       year: 'numeric'
     });
   }
+
+  getFirstLetter(): string {
+    return this.userName ? this.userName.charAt(0).toUpperCase() : '';
+  }
 }
