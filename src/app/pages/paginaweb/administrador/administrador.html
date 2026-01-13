@@ -1,0 +1,130 @@
+<div class="p-6 lg:p-10 bg-gray-50 min-h-full">
+
+  <div class="flex items-center justify-between mb-8">
+    <div>
+      <h1 class="text-xl font-semibold text-blue-800">
+        Nuevo formulario
+      </h1>
+      <p class="text-sm text-gray-500 mt-1">
+        Complete sus datos y continúe con los siguientes pasos.
+      </p>
+    </div>
+
+    <button (click)="openModal()" class="flex items-center gap-2 px-6 py-2.5
+         bg-blue-900 text-white
+         rounded-xl text-sm font-medium
+         hover:bg-blue-800 transition shadow-sm">
+      <mat-icon class="!text-[18px]">add</mat-icon>
+    </button>
+
+    <button class="flex items-center gap-2 px-6 py-2.5
+             bg-blue-900 text-white
+             rounded-xl text-sm font-medium
+             hover:bg-blue-800 transition shadow-sm">
+      <mat-icon class="!text-[18px]">save</mat-icon>
+      Guardar
+    </button>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+    <div class="lg:col-span-2 bg-white rounded-2xl border border-gray-200 shadow-sm p-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            Nombre de categoría <span class="text-red-500">*</span>
+          </label>
+          <input type="text" placeholder="Introducir la categoría" class="w-full px-4 py-2.5 text-sm
+                   border border-gray-300 rounded-xl
+                   focus:outline-none focus:ring-2 focus:ring-blue-500/30
+                   focus:border-blue-500">
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            Nombre de categoría <span class="text-red-500">*</span>
+          </label>
+          <input type="text" placeholder="Introducir la categoría" class="w-full px-4 py-2.5 text-sm
+                   border border-gray-300 rounded-xl
+                   focus:outline-none focus:ring-2 focus:ring-blue-500/30
+                   focus:border-blue-500">
+        </div>
+
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            Empresa <span class="text-red-500">*</span>
+          </label>
+          <select class="w-full px-4 py-2.5 text-sm
+                   border border-gray-300 rounded-xl bg-white
+                   focus:outline-none focus:ring-2 focus:ring-blue-500/30
+                   focus:border-blue-500">
+            <option>Seleccionar una empresa</option>
+          </select>
+        </div>
+
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            Tipo de empresa
+          </label>
+          <select class="w-full px-4 py-2.5 text-sm
+                   border border-gray-300 rounded-xl bg-white
+                   focus:outline-none focus:ring-2 focus:ring-blue-500/30
+                   focus:border-blue-500">
+            <option>Seleccionar tipo de empresa</option>
+          </select>
+        </div>
+
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            Tipo de empresa
+          </label>
+          <select class="w-full px-4 py-2.5 text-sm
+                   border border-gray-300 rounded-xl bg-white
+                   focus:outline-none focus:ring-2 focus:ring-blue-500/30
+                   focus:border-blue-500">
+            <option>Seleccionar tipo de empresa</option>
+          </select>
+        </div>
+
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            Descripción
+          </label>
+          <textarea rows="5" placeholder="Escribe una descripción para la categoría" class="w-full px-4 py-3 text-sm resize-none
+                   border border-gray-300 rounded-xl
+                   focus:outline-none focus:ring-2 focus:ring-blue-500/30
+                   focus:border-blue-500"></textarea>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-8 flex flex-col">
+
+      <h3 class="text-sm font-semibold text-gray-800 mb-6">
+        Documentos
+      </h3>
+
+      <div class="flex-1 border-2 border-dashed border-gray-300
+               rounded-2xl flex flex-col items-center justify-center
+               text-center bg-gray-50 px-6">
+
+        <mat-icon class="!text-[44px] text-blue-400 mb-4">
+          upload_file
+        </mat-icon>
+
+        <button class="px-6 py-2.5 bg-blue-900 text-white
+                 rounded-xl text-sm font-medium
+                 hover:bg-blue-800 transition mb-2">
+          Seleccionar archivos
+        </button>
+
+        <p class="text-xs text-gray-500">
+          o arrastra y suelta los PDF aquí
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>

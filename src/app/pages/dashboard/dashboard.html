@@ -1,0 +1,80 @@
+<main class="p-6 space-y-6">
+
+  <p class="text-base font-semibold text-blue-800">Dashboard</p>
+
+  <div class="grid grid-cols-4 gap-4">
+    <div class="bg-white border-gray rounded-xl p-4 shadow-sm">
+      <p class="text-sm font-medium">Ingresos</p>
+      <h3 class="text-xl font-semibold">S/ 460.00</h3>
+      <span class="bg-green-500/20 rounded-md p-1 text-xs text-green-600">+ S/50k</span>
+    </div>
+
+    <div class="bg-white border-gray rounded-xl p-4 shadow-sm">
+      <p class="text-sm font-medium">Número de clientes</p>
+      <h3 class="text-xl font-semibold">4789</h3>
+      <span class="bg-red-500/20 rounded-md p-1 text-xs text-red-600">- 30 clientes</span>
+    </div>
+
+    <div class="bg-white border-gray rounded-xl p-4 shadow-sm">
+      <p class="text-sm font-medium">Inversión realizada</p>
+      <h3 class="text-xl font-semibold">S/ 4560.00k</h3>
+      <span class="bg-green-500/20 rounded-md p-1 text-xs text-green-600">+ S/32k</span>
+    </div>
+
+    <div class="bg-white border-gray rounded-xl p-4 shadow-sm">
+      <p class="text-sm font-medium">Relación de ganancia</p>
+      <h3 class="text-xl font-semibold">S/ 460.00</h3>
+      <span class="bg-red-500/20 rounded-md p-1 text-xs text-red-600">- S/50k</span>
+    </div>
+  </div>
+
+  <p class="text-base font-semibold text-blue-800">Historial de ventas</p>
+  <div class="card-chart bg-white border-gray rounded-xl p-6 shadow-sm">
+    <app-line-chart></app-line-chart>
+  </div>
+
+  <div class="grid grid-cols-2 gap-6">
+
+    <div>
+      <p class="text-base font-semibold text-blue-800 mb-2">Historial de ventas</p>
+      <div class="bg-white border-gray rounded-xl p-6 shadow-sm h-40 
+                flex items-center justify-center overflow-hidden">
+        <app-donut-chart></app-donut-chart>
+      </div>
+    </div>
+
+    <div>
+      <p class="text-base font-semibold text-blue-800 mb-2">Historial de ventas</p>
+    <div class="bg-white border-gray rounded-xl p-6 shadow-sm h-40">
+        <div class="space-y-6">
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <div class="flex flex-col">
+                <p class="text-sm font-semibold text-gray-900">1024</p>
+                <span>Referidos</span>
+              </div>
+              <span>87%</span>
+            </div>
+            <div class="h-2 bg-gray-200 rounded">
+              <div class="h-2 bg-green-500 rounded" style="width: 87%"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <div class="flex flex-col">
+                <p class="text-sm font-semibold text-gray-900">1024</p>
+                <span>Campañas</span>
+              </div>
+              <span>65%</span>
+            </div>
+
+            <div class="h-2 bg-gray-200 rounded">
+              <div class="h-2 bg-blue-500 rounded" style="width: 65%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

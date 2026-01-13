@@ -1,0 +1,25 @@
+<mat-sidenav-container class="h-screen">
+
+  <mat-sidenav
+  class="animation-sidebar "
+    mode="side"
+    opened
+    [style.minWidth.px]="width()"
+    [style.maxWidth.px]="width()">
+
+    <app-list-sidebar
+  [collapsed]="collapsed()"
+  (toggle)="collapsed.set(!collapsed())">
+</app-list-sidebar>
+
+  </mat-sidenav>
+
+  <mat-sidenav-content class="bg-white"
+    [style.marginLeft.px]="width()">
+
+    <app-header (onToggle)="collapsed.set(!collapsed())"></app-header>
+    <router-outlet></router-outlet>
+
+  </mat-sidenav-content>
+
+</mat-sidenav-container>

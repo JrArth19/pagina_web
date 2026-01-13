@@ -1,0 +1,9 @@
+.donut-wrapper {
+  width: 120px;   /* prueba 80, 70, 60 */
+  height: 120px;
+}
+
+.donut-wrapper canvas {
+  width: 100% !important;
+  height: 100% !important;
+}

@@ -1,0 +1,147 @@
+@if (!hasChildRoute()) {
+<div class="p-6 lg:p-8 bg-gray-50 min-h-full">
+
+  <div class="flex flex-col gap-4 mb-6">
+
+    <div class="flex items-center justify-between">
+      <div>
+        <h1 class="text-xl font-semibold text-blue-800">
+          Páginas webs
+        </h1>
+        <p class="text-sm text-gray-500">
+          Gestión de recursos y categorías
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button class="flex items-center gap-2 px-3 py-2
+                   border border-gray-300
+                   rounded-lg text-sm
+                   text-gray-700 bg-white
+                   hover:bg-gray-100 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              d="M3 4a1 1 0 011-1h16a1 1 0 011 1M4 8h16M4 12h16M4 16h16" />
+          </svg>
+          Filtrar
+        </button>
+
+        <button class="flex items-center gap-2 px-4 py-2
+                   bg-blue-900 text-white
+                   rounded-lg text-sm font-medium
+                   hover:bg-blue-800 transition shadow-sm">
+          <span class="text-base leading-none">+</span>
+          Agregar categoría
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+
+    <table class="w-full text-sm text-left">
+
+      <thead class="bg-gray-50 text-gray-500 uppercase text-xs tracking-wide">
+        <tr>
+          <th class="px-4 py-3">
+            <input type="checkbox" class="rounded border-gray-300">
+          </th>
+          <th class="px-4 py-3">#</th>
+          <th class="px-4 py-3">Categoría</th>
+          <th class="px-4 py-3">Descripción</th>
+          <th class="px-4 py-3">Fecha</th>
+          <th class="px-4 py-3">Tipo</th>
+          <th class="px-4 py-3 text-center">Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody class="divide-y divide-gray-100">
+
+        @for (page of pages; track page.id) {
+        <tr class="group hover:bg-gray-50 transition">
+
+          <td class="px-4 py-4">
+            <input type="checkbox" class="rounded border-gray-300">
+          </td>
+
+          <td class="px-4 py-4 font-medium text-gray-700">
+            {{ page.id }}
+          </td>
+
+          <td class="px-4 py-4">
+            <div class="flex items-center gap-3">
+              <img [src]="page.imageUrl" class="w-10 h-10 rounded-lg object-cover ring-1 ring-gray-200">
+
+              <div>
+                <p class="font-medium text-gray-800">
+                  {{ page.category }}
+                </p>
+                <p class="text-xs text-gray-500">
+                  {{ page.subcategory }}
+                </p>
+              </div>
+            </div>
+          </td>
+
+          <td class="px-4 py-4 text-gray-600 max-w-md">
+            {{ page.description }}
+          </td>
+
+          <td class="px-4 py-4 text-gray-500 whitespace-nowrap">
+            {{ page.date.split('-')[0] }}
+            <div class="text-xs text-gray-400">
+              {{ page.date.split('-')[1] }}
+            </div>
+          </td>
+
+
+          <td class="px-4 py-4">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium" [ngClass]="{
+    'bg-orange-100 text-orange-700': page.categoryType === 'Imágenes',
+    'bg-green-100 text-green-700': page.categoryType === 'Documento',
+    'bg-purple-100 text-purple-700': page.categoryType === 'Videos'
+  }">
+              {{ page.categoryType }}
+            </span>
+
+          </td>
+
+          <td class="px-4 py-4">
+            <div class="flex items-center justify-center gap-1
+               opacity-0 group-hover:opacity-100 transition">
+
+              <button class="p-1.5 rounded-lg hover:bg-blue-100 text-blue-600" title="Editar">
+                <mat-icon class="!text-[18px]">edit</mat-icon>
+              </button>
+
+              <button class="p-1.5 rounded-lg hover:bg-gray-100 text-gray-600" title="Ver">
+                <mat-icon class="!text-[18px]">visibility</mat-icon>
+              </button>
+
+              <button class="p-1.5 rounded-lg hover:bg-red-100 text-red-600" title="Eliminar">
+                <mat-icon class="!text-[18px]">delete</mat-icon>
+              </button>
+            </div>
+          </td>
+
+        </tr>
+        }
+      </tbody>
+
+    </table>
+  </div>
+
+  <div class="flex items-center justify-between mt-6 text-sm text-gray-500">
+    <span>Mostrando 1 a 10 de 19 datos</span>
+
+    <div class="flex items-center gap-2">
+      <button class="px-2 py-1 rounded hover:bg-gray-200">&lt;</button>
+      <button class="px-3 py-1 rounded bg-blue-100 text-blue-700">1</button>
+      <button class="px-3 py-1 rounded hover:bg-gray-200">2</button>
+      <button class="px-2 py-1 rounded hover:bg-gray-200">&gt;</button>
+    </div>
+  </div>
+</div>
+}
+
+<router-outlet></router-outlet>

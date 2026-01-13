@@ -1,0 +1,54 @@
+<br>
+<div class="flex items-center p-2 transition-all" [class.justify-between]="!collapsed()"
+    [class.justify-center]="collapsed()">
+    @if (!collapsed()) {
+    <img src="img/logoLVL.svg" class="h-6" alt="Logo" />
+    }
+
+    <button mat-icon-button (click)="toggle.emit()">
+        <mat-icon>menu</mat-icon>
+    </button>
+</div>
+
+
+<ul class="p-2 pt-10 flex flex-col gap-1">
+    <h4 class="p-2 mb-2" [class.!text-center]="collapsed()">
+        {{ collapsed() ? '' : 'Menu' }}
+    </h4>
+    @for (item of items(); track item.label) {
+    <li>
+        <!-- ITEM PADRE -->
+        <a class="hover:bg-blue-100 w-full p-2 flex items-center gap-2" [class.justify-center]="collapsed()"
+            [routerLink]="item.path" routerLinkActive="!text-blue-800 bg-blue-50">
+            <!-- ICONO -->
+            <mat-icon class="!text-[20px] !size-5">{{ item.icon }}</mat-icon>
+
+            @if (!collapsed()) {
+            <span class="flex-1">{{ item.label }}</span>
+
+            @if (item.children) {
+            <button mat-icon-button (click)="toggleItem(item.label); $event.preventDefault(); $event.stopPropagation()">
+                <mat-icon>
+                    {{ openItem() === item.label ? 'expand_less' : 'expand_more' }}
+                </mat-icon>
+            </button>
+            }
+            }
+        </a>
+        <!-- SUBMENÚ -->
+        @if (item.children && openItem() === item.label && !collapsed()) {
+        <ul class="ml-8 mt-1 flex flex-col gap-1">
+            @for (child of item.children; track child.label) {
+            <li>
+                <a class="block p-2 text-sm rounded hover:bg-blue-100 cursor-pointer" [routerLink]="child.path"
+                    (click)="openItem.set(null)"
+                routerLinkActive="!text-blue-800 bg-blue-50">
+                    {{ child.label }}
+                </a>
+            </li>
+            }
+        </ul>
+        }
+    </li>
+    }
+</ul>
